@@ -2,6 +2,7 @@
 import os
 import json
 from pathlib import Path
+import time
 
 import pymupdf
 from dotenv import load_dotenv
@@ -141,6 +142,7 @@ def extract_jd_keywords(job_description):
 # 3. GENERATE CUSTOMIZED CONTENT USING GEMINI
 # --------------------------------------------------
 
+
 def generate_customized_content(
     resume_content,
     job_description
@@ -160,20 +162,20 @@ You are an expert technical resume editor.
 
 Customize the candidate's resume for the given job description.
 
-IMPORTANT RULES:
+STRICT RULES:
 
 1. Never invent skills, technologies, experience or achievements.
-2. Only use facts already present in the original resume.
+2. Only use facts present in the original resume.
 3. Never change company names, dates, degrees or qualifications.
 4. Do not add technologies simply because they appear in the job description.
-5. Preserve all measurable achievements exactly.
+5. Preserve measurable achievements exactly.
 6. Do not invent performance metrics.
-7. Do not change the meaning of any project.
-8. Do not rewrite contact information or section headings.
+7. Preserve the meaning of every project.
+8. Do not rewrite contact information or headings.
 9. Keep wording professional, concise and ATS-friendly.
 10. Only rewrite paragraphs that genuinely benefit from customization.
 11. Every returned index must refer to the original paragraph list.
-12. Do not return paragraphs that do not need changes.
+12. Return an empty list if no changes are necessary.
 
 JOB DESCRIPTION:
 
@@ -183,45 +185,89 @@ ORIGINAL RESUME PARAGRAPHS:
 
 {json.dumps(resume_content, indent=2)}
 
-Return valid JSON in this exact structure:
+Return valid JSON in this structure:
 
 {{
     "rewritten_paragraphs": [
         {{
             "index": 0,
-            "text": "Truthfully improved paragraph"
+            "text": "Improved paragraph"
         }}
     ]
 }}
 
-Return an empty list if no changes are necessary.
-
 Return JSON only.
 """
 
-    response = client.models.generate_content(
-        model=MODEL,
-        contents=prompt,
-        config={
-            "response_mime_type": "application/json"
-        }
-    )
+    # Retry temporary Gemini server failures.
+    retry_delays = [3, 7, 12]
 
-    if not response.text:
-        raise ValueError(
-            "Gemini returned an empty response."
-        )
+    for attempt in range(4):
 
-    result = json.loads(response.text)
+        try:
 
-    if not isinstance(
-        result.get("rewritten_paragraphs"), list
-    ):
-        raise ValueError(
-            "Gemini returned an invalid response structure."
-        )
+            print(
+                f"Gemini API request: attempt {attempt + 1}/4"
+            )
 
-    return result
+            response = client.models.generate_content(
+                model=MODEL,
+                contents=prompt,
+                config={
+                    "response_mime_type": "application/json"
+                }
+            )
+
+            if not response.text:
+                raise ValueError(
+                    "Gemini returned an empty response."
+                )
+
+            result = json.loads(response.text)
+
+            if not isinstance(
+                result.get("rewritten_paragraphs"), list
+            ):
+                raise ValueError(
+                    "Invalid Gemini response structure."
+                )
+
+            return result
+
+        except Exception as error:
+
+            error_message = str(error).upper()
+
+            temporary_error = any(
+                marker in error_message
+                for marker in [
+                    "503",
+                    "UNAVAILABLE",
+                    "429",
+                    "RESOURCE_EXHAUSTED",
+                    "500",
+                    "INTERNAL"
+                ]
+            )
+
+            if not temporary_error:
+                raise
+
+            if attempt == 3:
+                raise RuntimeError(
+                    "Gemini is temporarily unavailable "
+                    "after 4 attempts. Please try again later."
+                ) from error
+
+            delay = retry_delays[attempt]
+
+            print(
+                f"Temporary Gemini error. Retrying in {delay} seconds..."
+            )
+
+            time.sleep(delay)
+
+    raise RuntimeError("Gemini request failed.")
 
 
 # --------------------------------------------------
