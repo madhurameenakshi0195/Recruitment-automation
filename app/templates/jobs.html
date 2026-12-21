@@ -1,0 +1,65 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Job Discovery</h1>
+    <p>Collect, filter and manage recruiter job opportunities.</p>
+</div>
+
+<div class="form-card">
+    <h2>Add Job Opportunity</h2>
+
+    <form id="jobForm">
+        <input name="job_title" placeholder="Job title" required>
+        <input name="company_name" placeholder="Company name" required>
+        <input name="location" placeholder="Location (e.g. Dallas, TX)" required>
+        <input name="source_url" placeholder="LinkedIn post URL">
+        <input name="required_skills" placeholder="Required skills">
+        <input name="experience_required" placeholder="Experience required">
+        <select name="employment_type">
+            <option value="C2C">C2C</option>
+            <option value="Full-time">Full-time</option>
+            <option value="Contract">Contract</option>
+        </select>
+        <select name="work_mode">
+            <option value="Remote">Remote</option>
+            <option value="Hybrid">Hybrid</option>
+            <option value="On-site">On-site</option>
+        </select>
+        <textarea name="job_description"
+                  placeholder="Paste the complete job post here..."
+                  required></textarea>
+
+        <button type="submit">Save and Analyze Job</button>
+    </form>
+
+    <p id="jobMessage"></p>
+</div>
+
+<div class="form-card">
+    <div class="page-header">
+        <h2>Discovered Opportunities</h2>
+        <button id="refreshJobs">Refresh</button>
+    </div>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Role</th>
+                    <th>Company</th>
+                    <th>Location</th>
+                    <th>Employment</th>
+                    <th>Relevance</th>
+                    <th>Source</th>
+                </tr>
+            </thead>
+            <tbody id="jobsTable"></tbody>
+        </table>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/jobs.js') }}"></script>
+{% endblock %}
+

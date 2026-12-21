@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}RecruitAI{% endblock %}</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+</head>
+
+<body>
+
+    <div class="app-layout">
+
+        <aside class="sidebar">
+
+            <div class="brand">
+                <span class="brand-icon">R</span>
+                <span>RecruitAI</span>
+            </div>
+
+            <p class="nav-label">WORKSPACE</p>
+
+            <nav>
+                <a href="/" class="nav-item{% if request.path == '/' %} active{% endif %}">
+                    Dashboard
+                </a>
+
+                <a href="/candidates" class="nav-item{% if request.path == '/candidates' %} active{% endif %}">
+                    Candidates
+                </a>
+
+                <a href="/resumes" class="nav-item{% if request.path == '/resumes' %} active{% endif %}">
+                    Resumes
+                </a>
+
+                <a href="/jobs" class="nav-item{% if request.path == '/jobs' %} active{% endif %}">
+                    Job Discovery
+                </a>
+
+                <a href="/recruiters" class="nav-item{% if request.path == '/recruiters' %} active{% endif %}">
+                    Recruiters
+                </a>
+
+                <a href="/outreach" class="nav-item{% if request.path == '/outreach' %} active{% endif %}">
+                    Outreach
+                </a>
+
+                <a href="/analytics" class="nav-item{% if request.path == '/analytics' %} active{% endif %}">
+                    Analytics
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                Recruitment Automation
+                <span>Version 1.0</span>
+            </div>
+
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <p class="topbar-label">WORKSPACE</p>
+                    <h2>{% block page_heading %}Dashboard{% endblock %}</h2>
+                </div>
+
+                <div class="topbar-profile">
+                    <div class="avatar">M</div>
+                    <span>Administrator</span>
+                </div>
+            </header>
+
+            <section class="page-content">
+                {% block content %}{% endblock %}
+            </section>
+
+        </main>
+
+    </div>
+
+    {% block scripts %}{% endblock %}
+
+</body>
+</html>

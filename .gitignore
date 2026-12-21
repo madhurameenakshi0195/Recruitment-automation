@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Virtual environment
+venv/
+.env
+.venv/
+
+# IDE
+.idea/
+.vscode/
+
+# Database
+instance/*.db
+instance/*.sqlite3
+
+# Uploaded files
+instance/uploads/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# OS
+.DS_Store

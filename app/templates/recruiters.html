@@ -1,0 +1,112 @@
+
+{% extends "base.html" %}
+
+{% block title %}Recruiters | RecruitAI{% endblock %}
+{% block page_heading %}Recruiters{% endblock %}
+
+{% block content %}
+<section class="welcome-section">
+    <div>
+        <h1>Recruiter Directory</h1>
+        <p>Manage recruiter contacts discovered from job opportunities.</p>
+    </div>
+</section>
+
+<div class="content-grid">
+    <section class="panel">
+        <div class="list-heading">
+            <h2>Add Recruiter</h2>
+        </div>
+
+        <form id="recruiterForm">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="full_name">Full Name *</label>
+                    <input id="full_name" name="full_name"
+                           placeholder="Recruiter name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email"
+                           placeholder="recruiter@company.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone</label>
+                    <input id="phone" name="phone"
+                           placeholder="Phone number">
+                </div>
+
+                <div class="form-group">
+                    <label for="linkedin_url">LinkedIn URL</label>
+                    <input id="linkedin_url" name="linkedin_url"
+                           type="url" placeholder="https://linkedin.com/in/...">
+                </div>
+
+                <div class="form-group">
+                    <label for="company_name">Company</label>
+                    <input id="company_name" name="company_name"
+                           placeholder="Company name">
+                </div>
+
+                <div class="form-group">
+                    <label for="job_title">Job Title</label>
+                    <input id="job_title" name="job_title"
+                           placeholder="Technical Recruiter">
+                </div>
+
+                <div class="form-group">
+                    <label for="location">Location</label>
+                    <input id="location" name="location"
+                           placeholder="United States">
+                </div>
+            </div>
+
+            <button type="submit" class="primary-button">
+                Add Recruiter
+            </button>
+
+            <p id="recruiterMessage"></p>
+        </form>
+    </section>
+</div>
+
+<section class="panel">
+    <div class="list-heading">
+        <h2>All Recruiters</h2>
+        <div>
+            <input id="recruiterSearch"
+                   placeholder="Search recruiters...">
+            <button id="refreshRecruiters"
+                    class="secondary-button" type="button">
+                Refresh
+            </button>
+        </div>
+    </div>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Company</th>
+                    <th>Job Title</th>
+                    <th>Location</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="recruitersTable">
+                <tr>
+                    <td colspan="6">Loading recruiters...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/recruiters.js') }}"></script>
+{% endblock %}

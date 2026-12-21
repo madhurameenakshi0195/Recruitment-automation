@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Resumes | RecruitAI{% endblock %}
+{% block page_heading %}Resumes{% endblock %}
+{% block content %}
+
+<div class="welcome-section"><div>
+    <h1>Resume Library</h1>
+    <p>Upload PDF/DOCX resumes and create job-specific versions with Gemini. Originals are never modified.</p>
+</div></div>
+
+<div class="panel">
+    <h3>Upload resume</h3>
+    <div class="form-grid">
+        <div class="form-group">
+            <label for="candidate-select">Candidate</label>
+            <select id="candidate-select"></select>
+        </div>
+        <div class="form-group">
+            <label for="resume-file">Resume (PDF or DOCX, max 10 MB)</label>
+            <input type="file" id="resume-file" accept=".pdf,.docx">
+        </div>
+    </div>
+    <button id="upload-btn" class="primary-button">Upload</button>
+    <p id="upload-msg" role="status"></p>
+</div>
+
+<div class="panel">
+    <h3>Customize for a job</h3>
+    <div class="form-grid">
+        <div class="form-group">
+            <label for="job-select">Relevant job</label>
+            <select id="job-select"></select>
+        </div>
+    </div>
+    <button id="customize-btn" class="primary-button">Create tailored resume</button>
+    <p id="customize-msg" role="status"></p>
+    <pre id="report" class="muted" style="white-space:pre-wrap"></pre>
+</div>
+
+<div class="panel">
+    <div class="list-heading"><div><h3>Resumes</h3></div>
+        <button id="refresh" class="secondary-button">Refresh</button></div>
+    <div class="table-wrapper"><table>
+        <thead><tr><th>File</th><th>Type</th><th>Primary</th><th>Uploaded</th><th>Actions</th></tr></thead>
+        <tbody id="resume-body"><tr><td colspan="5">Select a candidate</td></tr></tbody>
+    </table></div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/resumes.js') }}"></script>{% endblock %}

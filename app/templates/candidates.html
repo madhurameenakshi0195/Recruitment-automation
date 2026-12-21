@@ -1,0 +1,154 @@
+
+{% extends "base.html" %}
+
+{% block title %}Candidates | RecruitAI{% endblock %}
+
+{% block page_heading %}Candidates{% endblock %}
+
+{% block content %}
+
+<div class="welcome-section">
+    <div>
+        <h1>Candidate Management</h1>
+        <p>Manage your candidate profiles and information.</p>
+    </div>
+</div>
+
+<div class="panel candidate-form-panel">
+
+    <h3>Add New Candidate</h3>
+    <p>Enter the candidate's professional information.</p>
+
+    <form id="candidate-form">
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label for="full_name">Full Name *</label>
+                <input
+                    type="text"
+                    id="full_name"
+                    placeholder="Enter full name"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="candidate@example.com"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input
+                    type="text"
+                    id="phone"
+                    placeholder="Enter phone number"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="location">Location</label>
+                <input
+                    type="text"
+                    id="location"
+                    placeholder="Enter location"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="experience_years">Experience (Years)</label>
+                <input
+                    type="number"
+                    id="experience_years"
+                    min="0"
+                    max="99.9"
+                    step="0.1"
+                    placeholder="e.g. 2.5"
+                >
+            </div>
+
+        </div>
+
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="skills">Skills (comma separated)</label>
+                <input type="text" id="skills" placeholder="Java, Spring Boot, AWS">
+            </div>
+            <div class="form-group">
+                <label for="target_roles">Target roles (comma separated)</label>
+                <input type="text" id="target_roles" placeholder="java developer, backend engineer">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="professional_summary">
+                Professional Summary
+            </label>
+
+            <textarea
+                id="professional_summary"
+                rows="4"
+                placeholder="Describe professional experience and skills..."
+            ></textarea>
+        </div>
+
+        <button type="submit" class="primary-button">
+            Save Candidate
+        </button>
+
+        <p id="form-message" role="status"></p>
+
+    </form>
+
+</div>
+
+<div class="panel candidates-list-panel">
+
+    <div class="list-heading">
+        <div>
+            <h3>All Candidates</h3>
+            <p>Registered candidate profiles</p>
+        </div>
+
+        <button id="refresh-candidates" class="secondary-button">
+            Refresh
+        </button>
+    </div>
+
+    <div class="table-wrapper">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Location</th>
+                    <th>Experience</th>
+                    <th>Skills</th>
+                    <th>Gmail</th>
+                </tr>
+            </thead>
+
+            <tbody id="candidate-table-body">
+                <tr>
+                    <td colspan="6">Loading candidates...</td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/candidates.js') }}"></script>
+{% endblock %}
+

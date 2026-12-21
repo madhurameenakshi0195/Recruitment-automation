@@ -1,0 +1,93 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | RecruitAI{% endblock %}
+
+{% block page_heading %}Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="welcome-section">
+    <div>
+        <h1>Welcome to RecruitAI</h1>
+        <p>Your recruitment and outreach workspace.</p>
+    </div>
+
+    <a class="primary-button" href="/outreach">+ New Campaign</a>
+</div>
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <p>Total Candidates</p>
+        <h2 id="candidate-count">--</h2>
+        <span>Registered candidates</span>
+    </div>
+
+    <div class="stat-card">
+        <p>Job Opportunities</p>
+        <h2 id="job-count">--</h2>
+        <span>Discovered opportunities</span>
+    </div>
+
+    <div class="stat-card">
+        <p>Recruiters</p>
+        <h2 id="recruiter-count">--</h2>
+        <span>In your database</span>
+    </div>
+
+    <div class="stat-card">
+        <p>Campaigns</p>
+        <h2 id="campaign-count">--</h2>
+        <span>Outreach campaigns</span>
+    </div>
+
+</div>
+
+<div class="content-grid">
+
+    <div class="panel">
+        <h3>Getting Started</h3>
+        <p>Build your recruitment pipeline step by step.</p>
+
+        <div class="getting-started-item">
+            <span>01</span>
+            Register candidates
+        </div>
+
+        <div class="getting-started-item">
+            <span>02</span>
+            Upload resumes
+        </div>
+
+        <div class="getting-started-item">
+            <span>03</span>
+            Discover job opportunities
+        </div>
+
+        <div class="getting-started-item">
+            <span>04</span>
+            Generate personalized outreach
+        </div>
+    </div>
+
+    <div class="panel">
+        <h3>System Status</h3>
+        <div class="status-row">
+            <span>Backend API</span>
+            <span class="status-indicator">Checking...</span>
+        </div>
+        <div class="status-row">
+            <span>Database</span>
+            <span class="status-indicator">Connected</span>
+        </div>
+        <p class="muted">
+            More integrations will appear here as we build them.
+        </p>
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>{% endblock %}
